@@ -1,0 +1,2 @@
+### APPLYSMART - Apply Smarter Today
+A tool used to help job seekers apply smartly to their jobs. Simply upload your resume and paste your job description to see if you're the right candidate for this job!
