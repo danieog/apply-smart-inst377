@@ -62,9 +62,67 @@ function showResults(data) {
   main.appendChild(section);
 }
 
+function addRow(parent, item) {
+    const row = document.createElement("td");
+    row.textContent = item;
+    parent.appendChild(row);
+}
 // get all previous analyses (at least the last twenty ones)
 async function loadHistory() {
-    return; // empty, adding more later
+    const response = await fetch("/api/matches");
+    const rows = await response.json();
+
+    // Make the table and check if there's already one open.
+    const oldHistory = document.getElementById("history");
+    const openBox = oldHistory? oldHistory.open : false;
+    
+    // remove old history
+    if (oldHistory) {
+        oldHistory.remove();
+    }
+
+    const details = document.createElement("details");
+    details.setAttribute("id", "history");
+    details.open = openBox;
+
+    const historySummary = document.createElement("summary");
+    historySummary.textContent = `The ${rows.length} Most Recent Results`;
+    details.appendChild(historySummary);
+    
+    // cases
+    if (!response.ok) {
+        const tableResults = document.createElement("p");
+        tableResults.textContent = "There was an error loading your results.";
+        details.appendChild(tableResults);
+    } else if (rows.length === 0) {
+        const tableResults = document.createElement("p");
+        tableResults.textContent = "No resumes analyzed just yet!";
+        details.appendChild(tableResults);
+    } else {
+        // Define table stuff + add header rows
+        const table = document.createElement("table");
+        const tableHeadRow = document.createElement("tr");
+        const titles = ["Job Title", "Match Score", "Screening Score", "Verdict", "Date Viewed"];
+        titles.forEach((title) => {
+            const titleHeader = document.createElement("th");
+            titleHeader.textContent = title;
+            tableHeadRow.appendChild(titleHeader);
+        });
+        table.appendChild(tableHeadRow);
+        
+
+        rows.forEach((row) => {
+            const jobRow = document.createElement("tr");
+            addRow(jobRow, row.job_title);
+            addRow(jobRow, row.match_score);
+            addRow(jobRow, row.screening_score);
+            addRow(jobRow, row.verdict);
+            addRow(jobRow, new Date(row.created_at).toLocaleDateString());
+            table.appendChild(jobRow);
+        });
+        details.appendChild(table);
+    }
+    main.appendChild(details);
 }
 // automatically upload results to supabase
 async function saveResult(input, result) {
@@ -101,7 +159,6 @@ async function saveResult(input, result) {
             showConfirmButton: false
         });
     }
-    loadHistory();
 }
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -149,3 +206,4 @@ form.addEventListener("submit", async (event) => {
   data
 );
 });
+loadHistory();

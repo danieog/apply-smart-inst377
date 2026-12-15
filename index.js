@@ -23,7 +23,7 @@ app.get("/api/matches", async (req, res) => {
   // go into supabase and grab the 20 most recent scans
   const { data, error } = await supabase
     .from("matches")
-    .select("id, created_at, job_title, match_score, verdict, resultss")
+    .select("id, created_at, job_title, match_score, screening_score, verdict, resultss")
     .order("created_at", { ascending: false })
     .limit(20);
 
