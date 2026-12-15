@@ -16,11 +16,6 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-// get the data from match.html
-app.get("/", (req, res) => {
-  res.sendFile("public/Match.html", { root: __dirname });
-});
-
 // GET /api/matches
 app.get("/api/matches", async (req, res) => {
   console.log("Attempting to get all previous analyses");
@@ -118,7 +113,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // POST /api/score
 app.post("/api/score", async (req, res) => {
   // declare scores first
-  const match_score_url= "https://api.us.apyhub.com/sharpapi/resume-cv-job-match-score";
+  const match_score_url =
+    "https://api.us.apyhub.com/sharpapi/resume-cv-job-match-score";
   const match_status_url =
     "https://api.us.apyhub.com/sharpapi/resume-cv-job-match-score/job/status/";
   const screening_score_url =
@@ -154,7 +150,9 @@ app.post("/api/score", async (req, res) => {
   });
   if (!screenRes.ok) {
     console.log(`Resume Screening API failed! More info: ${screenRes.status}`);
-    return res.status(502).json({message: "Screening failed! More info in console log!"})
+    return res
+      .status(502)
+      .json({ message: "Screening failed! More info in console log!" });
   }
 
   const screenData = await screenRes.json();
@@ -194,12 +192,10 @@ app.post("/api/score", async (req, res) => {
     console.log(
       `No Resume Match has started. Please view this for more: ${submitRes.status}`,
     );
-    return res
-      .status(502)
-      .json({
-        message:
-          "Resume Match has failed, so it cannot start. Please view the console log for more information.",
-      });
+    return res.status(502).json({
+      message:
+        "Resume Match has failed, so it cannot start. Please view the console log for more information.",
+    });
   }
   const jobId = submitData.job_id;
   const startTime = Date.now();

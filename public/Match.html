@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ApplySMART: Check Your Qualifications</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/match.js" defer></script>
+    <!-- Link CSS here -->
+  </head>
+  <body>
+    <!-- Add navigation here later -->
+    <div id="main">
+      <h1>applySMARTER today! Check your Resume Here!</h1>
+      <form id="analyze-form">
+        <label for="job-title"> Job Title: </label>
+        <input
+          id="job-title"
+          type="text"
+          placeholder="Software Engineer, New Grad"
+          required
+        />
+
+        <label for="job-description"> Job Description: </label>
+        <textarea
+          id="job-description"
+          rows="10"
+          placeholder="ComoSeDiceAI is looking for a Software Engineer..."
+          required
+        ></textarea>
+
+        <label for="resume-content">Resume: </label>
+        <textarea
+          id="resume-content"
+          rows="15"
+          placeholder="Jane Doe Experience Software Engineer at Timbob's..."
+          required
+        ></textarea>
+
+        <button type="submit" id="analyze-btn">Check your Match!</button>
+      </form>
+      
+    </div>
+  </body>
+</html>
