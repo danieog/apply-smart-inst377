@@ -241,7 +241,7 @@ app.post("/api/score", async (req, res) => {
   }
 
   const overall = matchResult.match_scores.overall_match;
-  const verdict = overall >= 70 ? "apply" : "readjust";
+  const verdict = overall >= 70 ? "Apply now!" : "Readjust your Resume!";
 
   res.status(200).json({
     screening: screening,
