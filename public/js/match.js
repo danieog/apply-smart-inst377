@@ -29,7 +29,7 @@ function showResults(data) {
   const oldResults = document.getElementById("results");
   if (oldResults) {
     oldResults.remove();
-  }
+  } 
   const section = document.createElement("section");
   section.setAttribute("id", "results");
 
@@ -69,40 +69,36 @@ function showResults(data) {
   main.appendChild(section);
 
   // remove overall_match
-  const scores = Object.entries(data.match.match_scores || {}).filter(
-    ([key]) => key !== "overall_match",
-  );
+  const scores = Object.entries(data.match.match_scores || {}).filter(([key]) =>
+  key !== "overall_match");
   const labels = scores.map(([key]) =>
-    key
-      .split("_")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" "),
-  );
+  key.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
+);
   const values = scores.map(([key, value]) => value);
   if (matchChart) {
     matchChart.destroy();
-  }
+  } 
   matchChart = new Chart(chart, {
     type: "bar",
     data: {
       labels: labels,
-      datasets: [
-        {
-          label: "Match sub-scores",
-          data: values,
-        },
-      ],
+      datasets: [{
+        label: "Match sub-scores",
+        data: values,
+        backgroundColor: ["#880d1e","#dd2d4a", "#590d22", "#c9184a"]
+      }],
       options: {
         indexAxis: "y",
         scales: {
           x: {
             min: 0,
-            max: 100,
-          },
-        },
-      },
-    },
+            max: 100
+          }
+        }
+      }
+    }
   });
+  
 }
 
 // helper method for populating history

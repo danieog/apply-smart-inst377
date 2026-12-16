@@ -1,0 +1,41 @@
+body {
+    background: rgb(255, 214, 221);
+}
+
+h1 {
+    color: rgb(184, 34, 54);
+}
+h2 {
+    color: rgb(217, 65, 88);
+}
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: pink;
+}
+nav ul li {
+    float: left;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul li a:hover {
+    background-color: #ffffff;
+    color: rgb(162, 26, 49);
+}
+
+footer {
+    background-color: rgb(162, 26, 49);
+    color: white;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}

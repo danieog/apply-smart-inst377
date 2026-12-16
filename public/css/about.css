@@ -1,0 +1,16 @@
+b {
+    color: rgb(245, 231, 231);
+}
+#tile {
+    flex-box: display;
+    border: 2px solid;
+    border-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    background-color:rgb(241, 155, 169);
+
+}
+p{
+    color: rgb(255, 255, 255);
+}

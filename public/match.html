@@ -5,7 +5,9 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/match.js" defer></script>
-    <link rel="stylesheet" href="match.css">
+    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/match.css" />
   </head>
   <body>
     <nav>
@@ -18,6 +20,7 @@
     <div id="main">
       <h1>applySMARTER today! Check your Resume Here!</h1>
       <form id="analyze-form">
+        <div class="job-work">
         <label for="job-title"> Job Title: </label>
         <input
           id="job-title"
@@ -33,7 +36,8 @@
           placeholder="ComoSeDiceAI is looking for a Software Engineer..."
           required
         ></textarea>
-
+          </div>
+          <div class="resume">
         <label for="resume-content">Resume: </label>
         <textarea
           id="resume-content"
@@ -41,8 +45,8 @@
           placeholder="Jane Doe Experience Software Engineer at Timbob's..."
           required
         ></textarea>
-
-        <button type="submit" id="analyze-btn">Check your Match!</button>
+            </div>
+        <button type="submit" class="btn-rose-quartz" id="analyze-btn">Check your Match!</button>
       </form>
     </div>
     <footer>

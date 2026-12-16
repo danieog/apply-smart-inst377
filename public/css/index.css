@@ -1,1 +1,26 @@
- 
+/* Code from https://www.buttoncraft.co/button/rose-quartz */
+.btn-rose-quartz {
+  display: inline-block;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background: #fecdd3;
+  color: #9f1239;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+.btn-rose-quartz:hover {
+  background: #fda4af;
+  box-shadow: 0 4px 12px rgba(251, 113, 133, 0.4);
+}
+.btn-rose-quartz:active {
+  box-shadow: none;
+}
+.btn-rose-quartz:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
