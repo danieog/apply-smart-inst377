@@ -1,0 +1,63 @@
+### URL Code
+@base = http://localhost:3000/
+### DEVELOPER NOTE: Replace base with your URL. 
+
+### S1: empty title (400 error)
+POST {{base}}/api/score
+Content-Type: application/json
+
+{
+  "job_title": "",
+  "job_description": "Build web apps with JavaScript.",
+  "resume_content": "JavaScript, Express, Supabase."
+}
+
+### S2: missing resume (400 error)
+POST {{base}}/api/score
+Content-Type: application/json
+
+{
+  "job_title": "Software Engineer Intern",
+  "job_description": "Build web apps with JavaScript."
+}
+
+### S3: spaces only (400 error)
+POST {{base}}/api/score
+Content-Type: application/json
+
+{
+  "job_title": "   ",
+  "job_description": "   ",
+  "resume_content": "   "
+}
+
+### S4: wrong method (404 "Cannot GET" error)
+GET {{base}}/api/score
+
+### S5: full real run (200 OK)
+# @name fullRun
+POST {{base}}/api/score
+Content-Type: application/json
+
+{
+  "job_title": "Software Engineer Intern",
+  "job_description": "We are hiring a software engineer intern to build web apps with JavaScript, Node.js, Express and SQL. You will write REST APIs, work with a Postgres database, and deploy to the cloud.",
+  "resume_content": "Senior Information Science student at the University of Maryland. Software Developer at a solar company in Washington, DC. Skills: JavaScript, Node.js, Express, Supabase, Python, SQL. Built a Python tool that sorts lead files. Built a full-stack web app deployed on Vercel."
+}
+
+### S6: save the real result (201 OK), run right after S5
+POST {{base}}/api/matches
+Content-Type: application/json
+
+{
+  "job_title": "Software Engineer Intern",
+  "job_description": "We are hiring a software engineer intern to build web apps with JavaScript, Node.js, Express and SQL.",
+  "resume_content": "Senior Information Science student at UMD. JavaScript, Node.js, Express, Supabase.",
+  "screening_score": {{fullRun.response.body.$.screening.score}},
+  "match_score": {{fullRun.response.body.$.match.overall_match}},
+  "verdict": "{{fullRun.response.body.$.verdict}}",
+  "results": {{fullRun.response.body.$}}
+}
+
+### S7: read it back (200 OK)
+GET {{base}}/api/matches

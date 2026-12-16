@@ -54,16 +54,6 @@ app.post("/api/matches", async (req, res) => {
   const verdict = req.body.verdict;
   const results = req.body.results;
 
-  /* This can be used potentiallly as a ref
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }*/
-
   // check if title is empty or if screening scores and matchscores don't match
   // note!! add the verdict validator later
   if (
@@ -79,7 +69,7 @@ app.post("/api/matches", async (req, res) => {
       message: "You are missing something necessary for this request",
     });
   }
-  // check if verdict is valid (yes or not)
+
   const { data, error } = await supabase
     .from("matches")
     .insert([
@@ -201,7 +191,7 @@ app.post("/api/score", async (req, res) => {
   const startTime = Date.now();
   let matchResult = null;
   while (Date.now() - startTime < 90000) {
-    await sleep(1000);
+    await sleep(100);
     const statusRes = await fetch(match_status_url + jobId, {
       headers: {
         "apy-token": process.env.APYHUB_TOKEN,
